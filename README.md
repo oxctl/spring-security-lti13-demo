@@ -14,9 +14,17 @@ Hence, we need to create a config folder in the root directory and inside that w
 
 To setup TLS in a development environment it's recommended that you install [mkcert](https://github.com/FiloSottile/mkcert) which will install a trusted root certificate and then allow a certificate to be generated for localhost. Once installed run this in the root of the project:
 
+```bash
     mkcert -pkcs12 -p12-file config/keystore.p12 localhost
+```
 
 Then start the application with the ssl profile enabled and the LTI tool should be accessible on https://localhost:8443/
+
+The session cookie is configured as `SameSite=None; Secure; Partitioned` for iframe launches, so HTTPS is
+required, including when TLS terminates at a proxy. Supporting browsers isolate sessions by top-level
+site, so a session created in one site is not shared with another or with the tool opened directly.
+Legacy browsers that reject `SameSite=None` are not supported; browser policies may still block
+third-party cookies.
 
 ## LTI 1.3 Setup
 

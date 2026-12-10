@@ -13,7 +13,7 @@ import uk.ac.ox.ctl.lti13.Lti13Configurer;
 public class WebSecurityConfig {
 
     @Bean
-    protected SecurityFilterChain configure(HttpSecurity http) throws Exception {
+    protected SecurityFilterChain configure(HttpSecurity http) {
         http.authorizeHttpRequests(authorizeHttpRequestsCustomizer -> {
             authorizeHttpRequestsCustomizer.requestMatchers(
                     "/", "/index.html", "/resources/**", "/favicon.ico",
